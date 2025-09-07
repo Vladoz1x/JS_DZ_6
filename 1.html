@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Завдання 1</title>
+  <style>
+    ul {
+      list-style-type: none;
+      padding-left: 20px;
+    }
+    li {
+      cursor: pointer;
+      user-select: none;
+    }
+    li span:hover {
+      font-weight: bold;
+    }
+    .nested {
+      display: none;
+    }
+    .active {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <ul>
+    <li>
+      <span>This PC</span>
+      <ul class="nested">
+        <li>
+          <span>Local Disk (C:)</span>
+          <ul class="nested">
+            <li><span>Program Files</span></li>
+            <li><span>Users</span></li>
+            <li><span>Windows</span></li>
+          </ul>
+        </li>
+        <li>
+          <span>Local Disk (D:)</span>
+          <ul class="nested">
+            <li><span>New Folder 1</span></li>
+            <li><span>New Folder 2</span></li>
+            <li><span>New Folder 3</span></li>
+          </ul>
+        </li>
+        <li><span>Local Disk (E:)</span></li>
+      </ul>
+    </li>
+  </ul>
+
+  <script>
+    document.querySelectorAll("li > span").forEach(span => {
+      span.addEventListener("click", function(e) {
+        e.stopPropagation(); 
+        let nested = this.nextElementSibling;
+        if (nested && nested.tagName === "UL") {
+          nested.classList.toggle("active");
+        }
+      });
+    });
+  </script>
+</body>
+</html>
